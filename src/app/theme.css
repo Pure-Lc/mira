@@ -1,0 +1,253 @@
+:root {
+  --app-font-family:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+    'Open Sans', 'Helvetica Neue', sans-serif;
+  font-variant-ligatures: no-contextual;
+}
+
+body {
+  --ds-control-height-xl: 44px;
+  --ds-control-height-l: 40px;
+  --ds-control-height-m: 36px;
+  --ds-control-height-s: 32px;
+  --ds-control-height-xs: 28px;
+
+  --ds-font-size-m: 14px;
+
+  --ds-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --ds-font-family-code:
+    Menlo, Monaco, Consolas, 'Cascadia Mono', 'Ubuntu Mono', 'DejaVu Sans Mono', 'Liberation Mono',
+    'JetBrains Mono', 'Fira Code', Cousine, 'Roboto Mono', 'Courier New', Courier, sans-serif,
+    system-ui;
+
+  --ds-transition-duration: 0.2s;
+  --ds-transition-duration-slow: 0.3s;
+}
+
+body {
+  --app-static-amber-100: rgb(254, 245, 231);
+  --app-static-amber-400: rgb(247, 173, 49);
+  --app-static-amber-500: rgb(245, 158, 11);
+  --app-static-amber-600: rgb(221, 134, 41);
+  --app-static-amber-900: rgb(39, 36, 31);
+  --app-static-blue-100: rgb(228, 237, 253);
+  --app-static-blue-200: rgb(211, 226, 255);
+  --app-static-blue-300: rgb(183, 200, 254);
+  --app-static-blue-400: rgb(150, 137, 250);
+  --app-static-blue-450: rgb(129, 114, 248);
+  --app-static-blue-500: rgb(108, 92, 246);
+  --app-static-blue-50: rgb(243, 240, 255);
+  --app-static-blue-600: rgb(72, 104, 178);
+  --app-static-blue-800: rgb(52, 65, 91);
+  --app-static-blue-900: rgb(40, 49, 66);
+  --app-static-green-100: rgb(230, 250, 237);
+  --app-static-green-400: rgb(78, 209, 126);
+  --app-static-green-500: rgb(34, 197, 94);
+  --app-static-green-900: rgb(35, 60, 44);
+  --app-static-neutral-850: rgb(33, 33, 35);
+  --app-static-neutral-bluish-00: rgb(255, 255, 255);
+  --app-static-neutral-bluish-1000: rgb(15, 17, 21);
+  --app-static-neutral-bluish-100: rgb(235, 238, 242);
+  --app-static-neutral-bluish-150: rgb(233, 236, 242);
+  --app-static-neutral-bluish-200: rgb(225, 229, 238);
+  --app-static-neutral-bluish-300: rgb(207, 211, 214);
+  --app-static-neutral-bluish-400: rgb(173, 178, 184);
+  --app-static-neutral-bluish-50: rgb(249, 250, 251);
+  --app-static-neutral-bluish-600: rgb(129, 133, 140);
+  --app-static-neutral-bluish-60: rgb(245, 246, 247);
+  --app-static-neutral-bluish-700: rgb(97, 102, 107);
+  --app-static-neutral-bluish-750: rgb(67, 69, 74);
+  --app-static-neutral-bluish-75: rgb(241, 243, 245);
+  --app-static-neutral-bluish-800: rgb(53, 54, 56);
+  --app-static-neutral-bluish-850: rgb(44, 44, 46);
+  --app-static-neutral-bluish-900: rgb(27, 27, 28);
+  --app-static-neutral-bluish-950: rgb(21, 21, 23);
+  --app-static-neutral-100: rgb(245, 245, 245);
+  --app-static-neutral-300: rgb(212, 212, 212);
+  --app-static-neutral-550: rgb(101, 103, 107);
+  --app-static-red-400: rgb(242, 90, 90);
+  --app-static-red-600: rgb(236, 19, 19);
+}
+
+body[data-ds-dark-theme] {
+  --app-static-amber-100: rgb(254, 245, 231);
+  --app-static-amber-400: rgb(247, 173, 49);
+  --app-static-amber-500: rgb(245, 158, 11);
+  --app-static-amber-600: rgb(221, 134, 41);
+  --app-static-amber-900: rgb(39, 36, 31);
+  --app-static-blue-100: rgb(228, 237, 253);
+  --app-static-blue-200: rgb(211, 226, 255);
+  --app-static-blue-300: rgb(183, 200, 254);
+  --app-static-blue-400: rgb(150, 137, 250);
+  --app-static-blue-450: rgb(129, 114, 248);
+  --app-static-blue-500: rgb(108, 92, 246);
+  --app-static-blue-50: rgb(243, 240, 255);
+  --app-static-blue-600: rgb(72, 104, 178);
+  --app-static-blue-800: rgb(52, 65, 91);
+  --app-static-blue-900: rgb(40, 49, 66);
+  --app-static-green-100: rgb(230, 250, 237);
+  --app-static-green-400: rgb(78, 209, 126);
+  --app-static-green-500: rgb(34, 197, 94);
+  --app-static-green-900: rgb(35, 60, 44);
+  --app-static-neutral-850: rgb(33, 33, 35);
+  --app-static-neutral-bluish-00: rgb(255, 255, 255);
+  --app-static-neutral-bluish-1000: rgb(15, 17, 21);
+  --app-static-neutral-bluish-100: rgb(235, 238, 242);
+  --app-static-neutral-bluish-150: rgb(233, 236, 242);
+  --app-static-neutral-bluish-200: rgb(225, 229, 238);
+  --app-static-neutral-bluish-300: rgb(207, 211, 214);
+  --app-static-neutral-bluish-400: rgb(173, 178, 184);
+  --app-static-neutral-bluish-50: rgb(249, 250, 251);
+  --app-static-neutral-bluish-600: rgb(129, 133, 140);
+  --app-static-neutral-bluish-60: rgb(249, 250, 251);
+  --app-static-neutral-bluish-700: rgb(97, 102, 107);
+  --app-static-neutral-bluish-750: rgb(67, 69, 74);
+  --app-static-neutral-bluish-75: rgb(241, 243, 245);
+  --app-static-neutral-bluish-800: rgb(53, 54, 56);
+  --app-static-neutral-bluish-850: rgb(44, 44, 46);
+  --app-static-neutral-bluish-900: rgb(27, 27, 28);
+  --app-static-neutral-bluish-950: rgb(21, 21, 23);
+  --app-static-neutral-100: rgb(245, 245, 245);
+  --app-static-neutral-300: rgb(212, 212, 212);
+  --app-static-neutral-550: rgb(101, 103, 107);
+  --app-static-red-400: rgb(242, 90, 90);
+  --app-static-red-600: rgb(236, 19, 19);
+}
+
+body {
+  --app-alias-bg-base: var(--app-static-neutral-bluish-00);
+  --app-alias-bg-layer-2: var(--app-static-neutral-bluish-00);
+  --app-alias-bg-layer-3: var(--app-static-neutral-bluish-00);
+  --app-alias-bg-skeleton: rgba(0, 0, 0, 0.04);
+  --app-alias-border-inverted: rgba(0, 0, 0, 0);
+  --app-alias-border-l1: rgba(0, 0, 0, 0.04);
+  --app-alias-border-l2-darkmode-thin: rgba(0, 0, 0, 0.1);
+  --app-alias-border-l2: rgba(0, 0, 0, 0.1);
+  --app-alias-border-l3: rgba(0, 0, 0, 0.12);
+  --app-alias-brand-primary-invert: var(--app-static-blue-500);
+  --app-alias-brand-primary: var(--app-static-blue-500);
+  --app-alias-brand-text: var(--app-static-blue-500);
+  --app-alias-button-contrast-fill: var(--app-static-neutral-bluish-700);
+  --app-alias-button-elevated-fill: var(--app-static-neutral-bluish-00);
+  --app-alias-button-ghost-active-border: var(--app-static-blue-300);
+  --app-alias-button-ghost-active-fill: var(--app-static-blue-50);
+  --app-alias-button-ghost-active-hover: var(--app-static-blue-100);
+  --app-alias-button-primary-fill: var(--app-alias-brand-primary);
+  --app-alias-button-primary-hover: var(--app-static-blue-450);
+  --app-alias-interactive-bg-active: rgba(38, 49, 72, 0.1);
+  --app-alias-interactive-bg-hover-danger: rgba(236, 19, 19, 0.05);
+  --app-alias-interactive-bg-hover: rgba(38, 49, 72, 0.06);
+  --app-alias-interactive-bg-hover-accent: rgba(38, 49, 72, 0.14);
+  --app-alias-label-caption: var(--app-static-neutral-bluish-400);
+  --app-alias-label-dimmed: var(--app-static-neutral-bluish-200);
+  --app-alias-label-primary-foreground: var(--app-static-neutral-bluish-00);
+  --app-alias-label-primary-inverted: var(--app-static-neutral-bluish-00);
+  --app-alias-label-primary: var(--app-static-neutral-bluish-1000);
+  --app-alias-label-secondary: var(--app-static-neutral-bluish-700);
+  --app-alias-label-tertiary: var(--app-static-neutral-bluish-600);
+  --app-alias-markdown-citation: var(--app-static-neutral-bluish-100);
+  --app-alias-markdown-code-block-banner: var(--app-static-neutral-bluish-50);
+  --app-alias-markdown-code-block: var(--app-static-neutral-bluish-50);
+  --app-alias-markdown-inline-code: var(--app-static-neutral-bluish-100);
+  --app-alias-markdown-placeholder: var(--app-static-neutral-bluish-60);
+  --app-alias-markdown-tag: var(--app-static-neutral-bluish-75);
+  --app-alias-state-error-primary: var(--app-static-red-600);
+  --app-alias-state-error-secondary: var(--app-static-red-400);
+  --app-alias-toast-bg: var(--app-static-neutral-bluish-800);
+  --app-specific-bubble: var(--app-static-blue-50);
+  --app-specific-input-major: var(--app-static-neutral-bluish-00);
+  --app-specific-login-input: var(--app-static-neutral-bluish-50);
+  --app-specific-menu: var(--app-alias-bg-layer-3);
+  --app-alias-tooltip-bg: var(--app-static-neutral-bluish-850);
+  --app-specific-selector: var(--app-static-neutral-bluish-75);
+  --app-specific-sidebar-fill: var(--app-static-neutral-bluish-50);
+  --app-specific-sidebar-nav-item-active-accent: var(--app-static-blue-100);
+  --app-specific-sidebar-nav-item-hover: var(--app-static-neutral-bluish-75);
+}
+
+body[data-ds-dark-theme] {
+  --app-alias-bg-base: var(--app-static-neutral-bluish-950);
+  --app-alias-bg-layer-2: var(--app-static-neutral-bluish-850);
+  --app-alias-bg-layer-3: var(--app-static-neutral-bluish-800);
+  --app-alias-bg-skeleton: rgba(255, 255, 255, 0.08);
+  --app-alias-border-inverted: rgba(255, 255, 255, 0.06);
+  --app-alias-border-l1: rgba(255, 255, 255, 0.06);
+  --app-alias-border-l2-darkmode-thin: rgba(255, 255, 255, 0.06);
+  --app-alias-border-l2: rgba(255, 255, 255, 0.12);
+  --app-alias-border-l3: rgba(255, 255, 255, 0.16);
+  --app-alias-brand-primary-invert: var(--app-static-neutral-bluish-00);
+  --app-alias-brand-primary: var(--app-static-blue-450);
+  --app-alias-brand-text: var(--app-static-blue-400);
+  --app-alias-button-contrast-fill: var(--app-static-neutral-bluish-50);
+  --app-alias-button-elevated-fill: var(--app-static-neutral-bluish-750);
+  --app-alias-button-ghost-active-border: var(--app-static-blue-600);
+  --app-alias-button-ghost-active-fill: var(--app-static-blue-900);
+  --app-alias-button-ghost-active-hover: var(--app-static-blue-800);
+  --app-alias-button-primary-fill: var(--app-alias-brand-primary);
+  --app-alias-button-primary-hover: var(--app-static-blue-500);
+  --app-alias-interactive-bg-active: rgba(255, 255, 255, 0.14);
+  --app-alias-interactive-bg-hover-danger: rgba(242, 90, 90, 0.15);
+  --app-alias-interactive-bg-hover: rgba(255, 255, 255, 0.08);
+  --app-alias-interactive-bg-hover-accent: rgba(255, 255, 255, 0.24);
+  --app-alias-label-caption: var(--app-static-neutral-bluish-600);
+  --app-alias-label-dimmed: var(--app-static-neutral-bluish-750);
+  --app-alias-label-primary-foreground: var(--app-static-neutral-bluish-00);
+  --app-alias-label-primary-inverted: var(--app-static-neutral-bluish-800);
+  --app-alias-label-primary: var(--app-static-neutral-bluish-50);
+  --app-alias-label-secondary: var(--app-static-neutral-bluish-300);
+  --app-alias-label-tertiary: var(--app-static-neutral-bluish-400);
+  --app-alias-markdown-citation: var(--app-static-neutral-bluish-800);
+  --app-alias-markdown-code-block-banner: var(--app-static-neutral-bluish-850);
+  --app-alias-markdown-code-block: var(--app-static-neutral-bluish-900);
+  --app-alias-markdown-inline-code: var(--app-static-neutral-bluish-850);
+  --app-alias-markdown-placeholder: var(--app-static-neutral-bluish-850);
+  --app-alias-markdown-tag: var(--app-static-neutral-bluish-850);
+  --app-alias-state-error-primary: var(--app-static-red-400);
+  --app-alias-state-error-secondary: var(--app-static-red-400);
+  --app-alias-toast-bg: var(--app-static-neutral-bluish-750);
+  --app-specific-bubble: var(--app-static-neutral-bluish-850);
+  --app-specific-input-major: var(--app-static-neutral-bluish-850);
+  --app-specific-login-input: var(--app-static-neutral-bluish-900);
+  --app-specific-menu: var(--app-alias-bg-layer-3);
+  --app-alias-tooltip-bg: var(--app-static-neutral-bluish-750);
+  --app-specific-selector: var(--app-static-neutral-bluish-750);
+  --app-specific-sidebar-fill: var(--app-static-neutral-bluish-900);
+  --app-specific-sidebar-nav-item-active-accent: var(--app-static-neutral-bluish-800);
+  --app-specific-sidebar-nav-item-hover: var(--app-static-neutral-bluish-850);
+}
+
+body {
+  --app-shadow-lv3:
+    0 0 1px 0 rgba(0, 0, 0, 0.2), 0 0 4px 0 rgba(0, 0, 0, 0.02), 0 12px 32px 0 rgba(0, 0, 0, 0.08);
+}
+
+body {
+  --app-font-markdown-h1: 700 24px/34px var(--app-font-family);
+
+  --app-font-markdown-h2: 700 22px/32px var(--app-font-family);
+
+  --app-font-markdown-h3: 700 20px/30px var(--app-font-family);
+
+  --app-font-markdown-h4: 600 16px/28px var(--app-font-family);
+
+  --app-font-markdown-base: 16px/28px var(--app-font-family);
+
+  --app-font-markdown-base-strong: 600 16px/28px var(--app-font-family);
+
+  --app-font-markdown-table: 15px/25px var(--app-font-family);
+
+  --app-font-markdown-table-head: 500 15px/25px var(--app-font-family);
+
+  --app-font-markdown-small: 14px/24px var(--app-font-family);
+
+  --app-font-markdown-small-strong: 600 14px/24px var(--app-font-family);
+
+  --app-font-markdown-code: 14px/22px var(--ds-font-family-code);
+
+  --app-font-markdown-code-block: 13px/22px var(--ds-font-family-code);
+
+  --app-font-s-strong-14: 500 14px/22px var(--app-font-family);
+
+  --app-font-xs-13: 13px/20px var(--app-font-family);
+}
