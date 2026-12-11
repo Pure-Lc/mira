@@ -156,6 +156,8 @@ body {
   --app-alias-state-error-secondary: var(--app-static-red-400);
   --app-alias-toast-bg: var(--app-static-neutral-bluish-800);
   --app-specific-bubble: var(--app-static-blue-50);
+  --app-specific-bubble-border: rgba(108, 92, 246, 0.28);
+  --app-brand-gradient: linear-gradient(135deg, rgb(124, 92, 255) 0%, rgb(79, 140, 255) 100%);
   --app-specific-input-major: var(--app-static-neutral-bluish-00);
   --app-specific-login-input: var(--app-static-neutral-bluish-50);
   --app-specific-menu: var(--app-alias-bg-layer-3);
@@ -206,7 +208,9 @@ body[data-ds-dark-theme] {
   --app-alias-state-error-primary: var(--app-static-red-400);
   --app-alias-state-error-secondary: var(--app-static-red-400);
   --app-alias-toast-bg: var(--app-static-neutral-bluish-750);
-  --app-specific-bubble: var(--app-static-neutral-bluish-850);
+  --app-specific-bubble: rgb(48, 45, 78);
+  --app-specific-bubble-border: rgba(150, 137, 250, 0.35);
+  --app-brand-gradient: linear-gradient(135deg, rgb(150, 137, 250) 0%, rgb(96, 150, 255) 100%);
   --app-specific-input-major: var(--app-static-neutral-bluish-850);
   --app-specific-login-input: var(--app-static-neutral-bluish-900);
   --app-specific-menu: var(--app-alias-bg-layer-3);

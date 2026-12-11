@@ -12,6 +12,14 @@
   border: 1px solid var(--app-alias-border-l2-darkmode-thin);
   background: var(--app-specific-input-major);
   overflow: hidden;
+  transition:
+    border-color var(--ds-transition-duration) var(--ds-ease-in-out),
+    box-shadow var(--ds-transition-duration) var(--ds-ease-in-out);
+
+  &:focus-within {
+    border-color: var(--app-alias-button-ghost-active-border);
+    box-shadow: 0 0 0 3px rgba(108, 92, 246, 0.12);
+  }
 }
 
 .session {
@@ -255,6 +263,23 @@
   display: none;
 }
 
+/* 输入框里的模型切换：比默认选择器更矮更窄，文字过长时省略 */
+.modelSelect {
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 140px;
+  height: 34px;
+  padding: 0 32px 0 12px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+@media not all and (min-width: 440px) {
+  .modelSelect {
+    max-width: 108px;
+  }
+}
+
 .toggle {
   display: inline-flex;
   flex-shrink: 0;
@@ -316,17 +341,44 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--app-alias-button-primary-fill);
+  background: var(--app-brand-gradient);
   color: var(--app-static-neutral-bluish-00);
   cursor: pointer;
-  transition: background 0.2s ease;
+  box-shadow: 0 2px 8px rgba(108, 92, 246, 0.35);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
 
   &:not(.disabled):hover {
-    background: var(--app-alias-button-primary-hover);
+    box-shadow: 0 4px 12px rgba(108, 92, 246, 0.45);
+  }
+
+  &:not(.disabled):active {
+    transform: scale(0.92);
   }
 
   &.disabled {
     opacity: 0.4;
     cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+@media not all and (min-width: 768px) {
+  .sendButton {
+    width: 40px;
+    height: 40px;
+  }
+
+  .toggle {
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sendButton {
+    transition: none;
   }
 }

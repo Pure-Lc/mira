@@ -26,6 +26,10 @@ body {
 
   --scroll-color: rgba(0, 0, 0, 0.08);
   --scroll-color-hover: rgba(0, 0, 0, 0.15);
+
+  ::selection {
+    background: rgba(108, 92, 246, 0.22);
+  }
 }
 
 body.dark {

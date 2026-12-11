@@ -1,8 +1,16 @@
 import clsx from 'clsx'
 import { memo, useState } from 'react'
 import { useTranslate } from '../../i18n/index.js'
-import { IconEditOutline16, IconEllipsisOutline16, IconTrashOutline16 } from '../base/icons.js'
-import { renameSession, selectSession } from '../../services/chat/store.js'
+import {
+  IconDownloadOutline16,
+  IconEditOutline16,
+  IconEllipsisOutline16,
+  IconPinOutline16,
+  IconShareOutline16,
+  IconTrashOutline16,
+} from '../base/icons.js'
+import { exportSession, shareSession } from '../../services/chat/exportSession.js'
+import { renameSession, selectSession, togglePinSession } from '../../services/chat/store.js'
 import type { SessionSummary } from '../../services/chat/types.js'
 import { IconButton } from '../base/IconButton.js'
 import { Menu } from '../base/Menu.js'
@@ -55,15 +63,38 @@ export const SessionItem = memo(function SessionItem({
         closeMobileSider()
       }}
     >
+      {session.pinned ? (
+        <span className={styles.pinBadge} aria-label={t('sessionPinnedLabel')}>
+          <IconPinOutline16 />
+        </span>
+      ) : null}
       <div className={styles.title}>{displayTitle}</div>
       <div className={styles.action} onClick={(event) => event.stopPropagation()}>
         <Menu
           options={[
             {
+              key: 'pin',
+              label: t(session.pinned ? 'sessionItemMenuUnpinOption' : 'sessionItemMenuPinOption'),
+              icon: <IconPinOutline16 />,
+              onSelect: () => togglePinSession(session.id),
+            },
+            {
               key: 'rename',
               label: t('sessionItemMenuRenameOption'),
               icon: <IconEditOutline16 />,
               onSelect: () => setEditing(true),
+            },
+            {
+              key: 'export',
+              label: t('sessionItemMenuExportOption'),
+              icon: <IconDownloadOutline16 />,
+              onSelect: () => void exportSession(session.id),
+            },
+            {
+              key: 'share',
+              label: t('sessionItemMenuShareOption'),
+              icon: <IconShareOutline16 />,
+              onSelect: () => void shareSession(session.id),
             },
             {
               key: 'delete',

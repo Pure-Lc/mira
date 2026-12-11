@@ -1,7 +1,14 @@
 import clsx from 'clsx'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslate } from '../../i18n/index.js'
-import { IconPanelLeftOutline16, IconSettingsOutline16, NewChatIcon } from '../base/icons.js'
+import {
+  IconCloseOutline16,
+  IconPanelLeftOutline16,
+  IconSearchOutline16,
+  IconSettingsOutline16,
+  NewChatIcon,
+} from '../base/icons.js'
+import { MiraLogo } from '../base/MiraLogo.js'
 import { setSiderCollapsed } from '../../services/settings.js'
 import { groupSessions } from '../../services/chat/sessionGroups.js'
 import { newChat, removeSession, useChatStore } from '../../services/chat/store.js'
@@ -15,13 +22,33 @@ import { closeMobileSider, useMobileSider } from './mobileSiderState.js'
 import { SessionItem } from './SessionItem.js'
 import styles from './Sider.module.css'
 
-/** 展开的侧边栏：名称与收起按钮、开启新对话、按时间分组的会话列表、底部设置；移动端放在抽屉里，收起按钮关闭抽屉 */
+/** 展开的侧边栏：品牌与收起按钮、开启新对话、搜索框、置顶与按时间分组的会话列表、底部设置；移动端放在抽屉里，收起按钮关闭抽屉 */
 export const Sider = ({ mobile = false }: { mobile?: boolean }) => {
   const t = useTranslate()
   const sessions = useChatStore((state) => state.sessions)
   const activeId = useChatStore((state) => state.activeId)
   const [now, setNow] = useState(Date.now)
-  const groups = useMemo(() => groupSessions(sessions, now, t), [sessions, now, t])
+  const [query, setQuery] = useState('')
+  const normalizedQuery = query.trim().toLowerCase()
+  // 搜索时按标题过滤；置顶只在不搜索时单独分组展示
+  const visibleSessions = useMemo(
+    () =>
+      normalizedQuery
+        ? sessions.filter((session) =>
+            (session.title || t('untitledChat')).toLowerCase().includes(normalizedQuery)
+          )
+        : sessions,
+    [sessions, normalizedQuery, t]
+  )
+  const pinnedSessions = useMemo(
+    () => (normalizedQuery ? [] : visibleSessions.filter((session) => session.pinned)),
+    [visibleSessions, normalizedQuery]
+  )
+  const unpinnedSessions = useMemo(
+    () => visibleSessions.filter((session) => !session.pinned),
+    [visibleSessions]
+  )
+  const groups = useMemo(() => groupSessions(unpinnedSessions, now, t), [unpinnedSessions, now, t])
   const [deleting, setDeleting] = useState<SessionSummary | null>(null)
   const [deletePending, setDeletePending] = useState(false)
 
@@ -52,7 +79,10 @@ export const Sider = ({ mobile = false }: { mobile?: boolean }) => {
   return (
     <div className={clsx(styles.sider, mobile && styles.mobile)}>
       <div className={styles.top}>
-        <div className={styles.appName}>{t('appName')}</div>
+        <div className={styles.brand}>
+          <MiraLogo size={28} />
+          <div className={styles.appName}>{t('appName')}</div>
+        </div>
         <IconButton
           size="m"
           icon={<IconPanelLeftOutline16 />}
@@ -74,21 +104,59 @@ export const Sider = ({ mobile = false }: { mobile?: boolean }) => {
         </span>
         {t('newChat')}
       </button>
+      <div className={styles.search}>
+        <IconSearchOutline16 />
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t('sessionSearchPlaceholder')}
+          aria-label={t('sessionSearchPlaceholder')}
+        />
+        {query ? (
+          <button
+            type="button"
+            className={styles.searchClear}
+            aria-label={t('close')}
+            onClick={() => setQuery('')}
+          >
+            <IconCloseOutline16 />
+          </button>
+        ) : null}
+      </div>
       <div className={styles.listWrap}>
         <div className={styles.list}>
-          {groups.map((group) => (
-            <div key={group.key} className={styles.section}>
-              <div className={styles.sectionHeader}>{group.label}</div>
-              {group.sessions.map((session) => (
-                <SessionItem
-                  key={session.id}
-                  session={session}
-                  active={session.id === activeId}
-                  onDelete={() => setDeleting(session)}
-                />
+          {normalizedQuery && visibleSessions.length === 0 ? (
+            <div className={styles.empty}>{t('sessionSearchNoResult')}</div>
+          ) : (
+            <>
+              {pinnedSessions.length > 0 ? (
+                <div className={styles.section}>
+                  <div className={styles.sectionHeader}>{t('sessionPinnedLabel')}</div>
+                  {pinnedSessions.map((session) => (
+                    <SessionItem
+                      key={session.id}
+                      session={session}
+                      active={session.id === activeId}
+                      onDelete={() => setDeleting(session)}
+                    />
+                  ))}
+                </div>
+              ) : null}
+              {groups.map((group) => (
+                <div key={group.key} className={styles.section}>
+                  <div className={styles.sectionHeader}>{group.label}</div>
+                  {group.sessions.map((session) => (
+                    <SessionItem
+                      key={session.id}
+                      session={session}
+                      active={session.id === activeId}
+                      onDelete={() => setDeleting(session)}
+                    />
+                  ))}
+                </div>
               ))}
-            </div>
-          ))}
+            </>
+          )}
         </div>
       </div>
       <div className={styles.bottom}>

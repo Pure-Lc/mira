@@ -21,13 +21,17 @@ import { useChatStore } from '../../services/chat/store.js'
 import { regionCodes, getRegionName, provinces } from '../../services/location.js'
 import {
   isChineseBrowser,
+  setChatModel,
   setLocale,
   setLocation,
+  setSystemPrompt,
+  setTemperature,
   setThemePreference,
   setTtsVoice,
   useSettings,
   type ThemePreference,
 } from '../../services/settings.js'
+import type { ChatModel } from '../../services/api/types.js'
 import { useTranslate, type TranslationKey, type TranslationMessage } from '../../i18n/index.js'
 import { Button } from '../base/Button.js'
 import { Modal } from '../base/Modal.js'
@@ -103,6 +107,9 @@ const SettingsContent = ({
           {section === 'general' ? (
             <>
               <ThemeSetting />
+              <ModelSetting />
+              <TemperatureSetting />
+              <SystemPromptSetting />
               <LocaleSetting />
               <TtsVoiceSetting />
               <LocationSetting />
@@ -345,6 +352,91 @@ const ImportConfirm = ({
     >
       <div className={styles.importConfirmText}>{t('historyImportConfirmDescription')}</div>
     </Modal>
+  )
+}
+
+const modelOptions: { value: ChatModel; label: TranslationKey }[] = [
+  { value: 'deepseek-chat', label: 'settingsChatModelChat' },
+  { value: 'deepseek-reasoner', label: 'settingsChatModelReasoner' },
+  { value: 'deepseek-flash', label: 'settingsChatModelFlash' },
+  { value: 'deepseek-v4-pro', label: 'settingsChatModelV4Pro' },
+]
+
+/** 聊天模型：四个选块，与主题选项同一样式。 */
+const ModelSetting = () => {
+  const t = useTranslate()
+  const chatModel = useSettings((state) => state.chatModel)
+  const label = t('settingsChatModel')
+  return (
+    <div className={styles.theme}>
+      {label}
+      <div className={styles.description}>{t('settingsChatModelDescription')}</div>
+      <div role="radiogroup" aria-label={label} className={styles.themeOptions}>
+        {modelOptions.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            role="radio"
+            aria-checked={chatModel === option.value}
+            className={clsx(
+              styles.themeOption,
+              styles.modelOption,
+              chatModel === option.value && styles.themeOptionSelected
+            )}
+            onClick={() => setChatModel(option.value)}
+          >
+            {t(option.label)}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** 温度：0–1 滑杆，步进 0.1，右侧显示当前值。 */
+const TemperatureSetting = () => {
+  const t = useTranslate()
+  const temperature = useSettings((state) => state.temperature)
+  return (
+    <SettingCell
+      label={t('settingsTemperature')}
+      description={t('settingsTemperatureDescription')}
+      status={null}
+      action={
+        <div className={styles.temperatureControl}>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.1}
+            value={temperature}
+            aria-label={t('settingsTemperature')}
+            onChange={(event) => setTemperature(Number(event.target.value))}
+          />
+          <span className={styles.temperatureValue}>{temperature.toFixed(1)}</span>
+        </div>
+      }
+    />
+  )
+}
+
+/** 系统提示词：多行输入，留空用默认提示词。 */
+const SystemPromptSetting = () => {
+  const t = useTranslate()
+  const systemPrompt = useSettings((state) => state.systemPrompt)
+  return (
+    <div className={styles.systemPrompt}>
+      <div className={styles.label}>{t('settingsSystemPrompt')}</div>
+      <div className={styles.description}>{t('settingsSystemPromptDescription')}</div>
+      <textarea
+        className={styles.systemPromptInput}
+        rows={3}
+        value={systemPrompt}
+        placeholder={t('settingsSystemPromptPlaceholder')}
+        aria-label={t('settingsSystemPrompt')}
+        onChange={(event) => setSystemPrompt(event.target.value)}
+      />
+    </div>
   )
 }
 

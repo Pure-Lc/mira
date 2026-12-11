@@ -543,3 +543,27 @@ export const IconToastError16 = () => (
     />
   </svg>
 )
+
+/** 置顶图标：图钉 */
+export const IconPinOutline16 = () => (
+  <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M8 1.5a3.5 3.5 0 0 1 3.5 3.5c0 2.1-2.3 5.3-3.1 6.3a.5.5 0 0 1-.8 0C6.8 10.3 4.5 7.1 4.5 5A3.5 3.5 0 0 1 8 1.5Zm0 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"
+      fill="currentColor"
+    />
+  </svg>
+)
+
+/** 分享图标：带向上箭头的方框 */
+export const IconShareOutline16 = () => (
+  <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M8 1.8 10.7 4.5 9.6 5.6 8.7 4.7v4.8a.7.7 0 1 1-1.4 0V4.7L6.4 5.6 5.3 4.5 8 1.8ZM3 8.3h1.5v5h7v-5H13V15H3V8.3Z"
+      fill="currentColor"
+    />
+  </svg>
+)

@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import type { ChatModel } from './api/types.js'
 import type { TtsVoice } from './api/speech.js'
 import { normalizeLocation, type UserLocation } from './location.js'
 
@@ -7,7 +8,18 @@ export type Locale = 'zh-CN' | 'en-US'
 /** 主题偏好；默认跟随系统 */
 export type ThemePreference = 'light' | 'dark' | 'system'
 
-/** 本机设置，存 localStorage：API Key、语言、主题、位置、朗读音色、深度思考与智能搜索开关、侧边栏收起状态 */
+/** 可选的聊天模型；deepseek-chat 为默认 */
+export const CHAT_MODELS: ChatModel[] = [
+  'deepseek-chat',
+  'deepseek-reasoner',
+  'deepseek-flash',
+  'deepseek-v4-pro',
+]
+
+/** 默认系统提示词；设置为空时使用它 */
+export const DEFAULT_SYSTEM_PROMPT = '你是 Mira，一个乐于助人的 AI 助手。'
+
+/** 本机设置，存 localStorage：API Key、语言、主题、位置、朗读音色、深度思考与智能搜索开关、侧边栏收起状态、聊天模型、温度与系统提示词 */
 type Settings = {
   apiKey: string | null
   locale: Locale
@@ -17,6 +29,9 @@ type Settings = {
   thinking: boolean
   search: boolean
   siderCollapsed: boolean
+  chatModel: ChatModel
+  temperature: number
+  systemPrompt: string
 }
 
 const KEYS = {
@@ -28,6 +43,9 @@ const KEYS = {
   thinking: 'chat-demo:thinking',
   search: 'chat-demo:search',
   siderCollapsed: 'chat-demo:sider-collapsed',
+  chatModel: 'chat-demo:chat-model',
+  temperature: 'chat-demo:temperature',
+  systemPrompt: 'chat-demo:system-prompt',
 } as const
 
 const read = (key: string) => {
@@ -87,6 +105,18 @@ const initialThemePreference = (): ThemePreference => {
 /** 未保存过时使用服务端默认音色 stella（海星） */
 const initialTtsVoice = (): TtsVoice => (read(KEYS.ttsVoice) === 'tide' ? 'tide' : 'stella')
 
+/** 未保存或保存的值不在可选模型里时用 deepseek-chat */
+const initialChatModel = (): ChatModel => {
+  const saved = read(KEYS.chatModel)
+  return (CHAT_MODELS as string[]).includes(saved ?? '') ? (saved as ChatModel) : 'deepseek-chat'
+}
+
+/** 温度 0–1，未保存或非法时用 1 */
+const initialTemperature = (): number => {
+  const saved = Number(read(KEYS.temperature))
+  return Number.isFinite(saved) && saved >= 0 && saved <= 1 ? Math.round(saved * 10) / 10 : 1
+}
+
 export const useSettings = create<Settings>(() => ({
   apiKey: read(KEYS.apiKey),
   locale: initialLocale(),
@@ -96,6 +126,9 @@ export const useSettings = create<Settings>(() => ({
   thinking: read(KEYS.thinking) === 'true',
   search: read(KEYS.search) === 'true',
   siderCollapsed: read(KEYS.siderCollapsed) === 'true',
+  chatModel: initialChatModel(),
+  temperature: initialTemperature(),
+  systemPrompt: read(KEYS.systemPrompt) ?? '',
 }))
 
 export const setLocale = (locale: Locale) => {
@@ -137,4 +170,27 @@ export const setSearch = (search: boolean) => {
 export const setSiderCollapsed = (siderCollapsed: boolean) => {
   write(KEYS.siderCollapsed, String(siderCollapsed))
   useSettings.setState({ siderCollapsed })
+}
+
+export const setChatModel = (chatModel: ChatModel) => {
+  write(KEYS.chatModel, chatModel)
+  useSettings.setState({ chatModel })
+}
+
+export const setTemperature = (temperature: number) => {
+  const value = Math.min(1, Math.max(0, Math.round(temperature * 10) / 10))
+  write(KEYS.temperature, String(value))
+  useSettings.setState({ temperature: value })
+}
+
+/** 自定义系统提示词；空串表示使用默认提示词 */
+export const setSystemPrompt = (systemPrompt: string) => {
+  write(KEYS.systemPrompt, systemPrompt)
+  useSettings.setState({ systemPrompt })
+}
+
+/** 当前生效的系统提示词：未自定义时用默认提示词 */
+export const getSystemPrompt = (): string => {
+  const custom = useSettings.getState().systemPrompt.trim()
+  return custom || DEFAULT_SYSTEM_PROMPT
 }

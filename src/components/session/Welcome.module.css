@@ -2,6 +2,9 @@
   position: absolute;
   inset: 0;
   display: flex;
+  background:
+    radial-gradient(600px 300px at 50% -80px, rgba(124, 92, 255, 0.12), transparent 70%),
+    var(--app-alias-bg-base);
 }
 
 .welcome {
@@ -16,23 +19,60 @@
   padding: 0 32px 64px;
 }
 
+.logo {
+  display: flex;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 8px 20px rgba(108, 92, 246, 0.35));
+  animation: logoIn 0.5s var(--ds-ease-in-out) both;
+}
+
+@keyframes logoIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
 .greeting {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 21px;
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 28px;
+  line-height: 38px;
+  font-weight: 700;
   text-align: center;
-  color: var(--app-alias-label-primary);
+  background: var(--app-brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin-bottom: 28px;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+  color: var(--app-alias-label-tertiary);
+}
+
+.modelHint {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--app-alias-label-caption);
+  user-select: none;
 }
 
 @media (max-width: 439px) {
   .greeting {
-    font-size: 20px;
-    line-height: 28px;
-    font-weight: 500;
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .subtitle {
+    margin-bottom: 20px;
   }
 }
 
@@ -52,7 +92,17 @@
 
   .greeting {
     flex-shrink: 0;
-    margin: auto 0;
+    margin: auto 0 8px;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    margin: auto 0 16px;
+  }
+
+  .subtitle {
+    flex-shrink: 0;
+    margin-bottom: 20px;
   }
 
   .caveat {
@@ -64,5 +114,11 @@
     text-align: center;
     color: var(--app-alias-label-tertiary);
     user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    animation: none;
   }
 }

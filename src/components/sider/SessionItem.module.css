@@ -39,6 +39,19 @@
   line-height: 18px;
 }
 
+/* 置顶标记：品牌色小图钉，常显 */
+.pinBadge {
+  display: flex;
+  flex-shrink: 0;
+  margin-right: 2px;
+  color: var(--app-alias-brand-text);
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
 .action {
   display: none;
   flex-shrink: 0;

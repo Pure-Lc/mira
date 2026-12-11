@@ -258,6 +258,71 @@
   color: var(--app-alias-label-tertiary);
 }
 
+/* 模型选项：与主题选项同一样式，文字左对齐、高度自适应 */
+.modelOption {
+  align-items: flex-start;
+  justify-content: center;
+  height: auto;
+  min-height: 64px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+  white-space: normal;
+}
+
+.temperatureControl {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+
+  input[type='range'] {
+    width: 160px;
+    accent-color: var(--app-alias-brand-primary);
+    cursor: pointer;
+  }
+}
+
+.temperatureValue {
+  min-width: 28px;
+  font-size: 14px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--app-alias-label-secondary);
+}
+
+.systemPrompt {
+  flex-shrink: 0;
+  margin-top: 10px;
+}
+
+.systemPromptInput {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--app-alias-border-l2);
+  background-color: transparent;
+  color: var(--app-alias-label-primary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  resize: vertical;
+
+  &::placeholder {
+    color: var(--app-alias-label-caption);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--app-alias-brand-primary);
+  }
+}
+
 .error {
   font-size: 12px;
   line-height: 18px;

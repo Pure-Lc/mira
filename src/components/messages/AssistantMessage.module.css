@@ -1,5 +1,8 @@
 .message {
   position: relative;
+  display: flex;
+  gap: 10px;
+  animation: messageIn 0.25s var(--ds-ease-in-out) both;
 
   &:hover .actions,
   &:focus-within .actions {
@@ -8,6 +11,36 @@
 
   :global(.ds-assistant-message-main-content) {
     padding-bottom: 6px;
+  }
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* 助手头像：品牌标志，消息顶部对齐 */
+.avatar {
+  flex-shrink: 0;
+  margin-top: 2px;
+
+  svg {
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(108, 92, 246, 0.3);
+  }
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message {
+    animation: none;
   }
 }
 
